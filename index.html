@@ -3,14 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Proyecto Final · Sistemas Operativos · Grupo 08</title>
+  <title>Proyecto Final - Sistemas Operativos - Grupo 08</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f5f7fa; color: #1f2937; }
-    header { background: linear-gradient(120deg, #1e3a8a, #991b1b); color: #fff; padding: 36px 20px; text-align: center; }
-    main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
-    .card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-    .btn { display: inline-block; background: #1e3a8a; color: #fff; padding: 10px 16px; border-radius: 6px; text-decoration: none; margin-top: 8px; }
-    ul { line-height: 1.7; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #F5F7FA;
+      color: #1f2937;
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(120deg, #1e3a8a, #991b1b);
+      color: #FFF;
+      padding: 36px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px 0;
+    }
+    header p {
+      margin: 4px 0;
+    }
+    main {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .tarjeta {
+      background: #FFF;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .tarjeta h2 {
+      margin-top: 0;
+    }
+    .btn {
+      display: inline-block;
+      background: #1e3a8a;
+      color: #FFF;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+    .btn:hover {
+      background: #172554;
+    }
+    ul {
+      padding-left: 20px;
+    }
   </style>
 </head>
 <body>
@@ -22,15 +65,15 @@
   </header>
 
   <main>
-    <section class="card">
+    <section class="tarjeta">
       <h2>Planeación y versiones (Sprint 0)</h2>
       <ul>
-        <li><a href="plan/plan-de-trabajo.md">Plan de trabajo del Grupo 08</a></li>
-        <li><a href="plan/ficha-version.md">Ficha técnica de versiones</a></li>
+        <li><a href="Plan/plan-de-trabajo.md">Plan de trabajo del Grupo 08</a></li>
+        <li><a href="Plan/ficha-version.md">Ficha técnica de versiones</a></li>
       </ul>
     </section>
 
-    <section class="card">
+    <section class="tarjeta">
       <h2>Sprint 1: Montaje</h2>
       <p>Máquinas virtuales <code>g08-grafica</code> (Pop!_OS) y <code>g08-consola</code> (AlmaLinux), particionado manual, red NAT y solo-anfitrión, SSH e instantánea <code>instalacion-limpia</code>.</p>
       <a class="btn" href="sprint1.html">Abrir documentación del Sprint 1</a>
