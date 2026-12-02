@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint 1 — Sistemas Operativos · Grupo 08</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #F5F7FA;
+      color: #1f2937;
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(120deg, #1e3a8a, #991b1b);
+      color: #FFF;
+      padding: 36px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px 0;
+    }
+    header p {
+      margin: 4px 0;
+    }
+    main {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .tarjeta {
+      background: #FFF;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .tarjeta h2 {
+      margin-top: 0;
+    }
+    .tarjeta h3 {
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+    .btn {
+      display: inline-block;
+      background: #1e3a8a;
+      color: #FFF;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+    .btn:hover {
+      background: #172554;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #f3f4f6;
+    }
+    .evidencia {
+      margin-top: 14px;
+    }
+    .evidencia img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sprint 1: Montaje y Evidencias</h1>
+    <p>Proyecto Final · Sistemas Operativos · Grupo 08</p>
+    <p>Integrantes: Jesús David Ramírez, Luis Fernando Dagua y Miguel Ángel Perdomo</p>
+    <a class="btn" href="index.html">← Volver al inicio</a>
+  </header>
+
+  <main>
+    <section class="tarjeta">
+      <h2>1. Resumen de Máquinas Virtuales</h2>
+      <p>Configuración de <code>g08-grafica</code> (Pop!_OS 24.04 LTS) y <code>g08-consola</code> (AlmaLinux) en VirtualBox con particionado manual, doble adaptador de red, SSH e instantánea <code>instalacion-limpia</code>.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Aspecto</th>
+            <th><code>g08-grafica</code> (Pop!_OS)</th>
+            <th><code>g08-consola</code> (AlmaLinux)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Disco virtual</td>
+            <td>20 GB (VDI)</td>
+            <td>20 GB (VDI)</td>
+          </tr>
+          <tr>
+            <td>Red</td>
+            <td>NAT + Solo-anfitrión</td>
+            <td>NAT + Solo-anfitrión</td>
+          </tr>
+          <tr>
+            <td>Instantánea</td>
+            <td><code>instalacion-limpia</code></td>
+            <td><code>instalacion-limpia</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="tarjeta">
+      <h2>2. Particionado y Verificación de Disco</h2>
+      <p>Comprobación de particiones y espacio disponible mediante <code>lsblk</code> y <code>df -h</code>, además de revisión de red con <code>ip br a</code>.</p>
+      <div class="evidencia">
+        <h3>Particiones en g08-grafica</h3>
+        <img src="evidencias/sprint1/ParticionesGrafica.png" alt="Particiones en g08-grafica">
+      </div>
+      <div class="evidencia">
+        <h3>Particiones e interfaces en g08-consola</h3>
+        <img src="evidencias/sprint1/ParticionesConsola-ip%20br%20a.png" alt="Particiones e IP en g08-consola">
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>3. Red (NAT y Solo-Anfitrión), SSH e Instantáneas</h2>
+      <p>Verificación de adaptadores de red en ambas máquinas virtuales, comunicación por red interna / SSH y creación de las instantáneas base.</p>
+      <div class="evidencia">
+        <h3>Adaptadores de red en g08-grafica</h3>
+        <img src="evidencias/sprint1/red1Grafica.png" alt="Adaptador 1 en g08-grafica">
+        <img src="evidencias/sprint1/red2Grafica.png" alt="Adaptador 2 en g08-grafica">
+      </div>
+      <div class="evidencia">
+        <h3>Adaptadores de red en g08-consola</h3>
+        <img src="evidencias/sprint1/red1Consola.png" alt="Adaptador 1 en g08-consola">
+        <img src="evidencias/sprint1/red2Consola.png" alt="Adaptador 2 en g08-consola">
+      </div>
+      <div class="evidencia">
+        <h3>Red interna y SSH</h3>
+        <img src="evidencias/sprint1/RedinternaSSH.png" alt="Conexión por red interna y SSH">
+      </div>
+      <div class="evidencia">
+        <h3>Instantáneas instalacion-limpia</h3>
+        <img src="evidencias/sprint1/instantaneaGrafica.png" alt="Instantánea en g08-grafica">
+        <img src="evidencias/sprint1/instantaneaConsola.png" alt="Instantánea en g08-consola">
+      </div>
+    </section>
+  </main>
+</body>
+</html>
