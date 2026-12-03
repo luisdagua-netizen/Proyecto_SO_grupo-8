@@ -102,22 +102,22 @@
     </section>
 
     <section class="bloque-evidencia">
-      <img src="evidencias/sprint1/inicio.png" alt="Inicio de la VM g08_grafica e instalador de Pop!_OS 24.04 LTS">
+      <img src="evidencias/sprint1/inicio.jpng" alt="Inicio de la VM g08_grafica e instalador de Pop!_OS 24.04 LTS">
       <p>Primero definimos los recursos de hardware de la máquina virtual (4096 MB de RAM, 2 CPUs, disco de 25,97 GB y arranque Use EFI) y, tras encender la máquina virtual y superar los inconvenientes iniciales de arranque/pantalla negra, luego montamos la imagen pop-os_24.04_amd64_generic_22.iso (2,87 GB) en el almacenamiento de g08_grafica, logramos iniciar el entorno en vivo y abrir el asistente Install Pop!_OS 24.04 LTS para seleccionar idioma y región.</p>
     </section>
 
     <section class="bloque-evidencia">
-      <img src="evidencias/sprint1/usuario.png" alt="Pantalla Create User Account en Install Pop!_OS 24.04 LTS">
+      <img src="evidencias/sprint1/usuario.jpng" alt="Pantalla Create User Account en Install Pop!_OS 24.04 LTS">
       <p>Tras seleccionar el idioma y la región en el instalador de Pop!_OS 24.04 LTS y avanzar por el asistente (incluyendo el particionado manual del disco de ~26 GB para el Grupo 08), se llega a la pantalla Create User Account para definir el nombre completo y el nombre de usuario principal del sistema en g08-grafica antes de asignar contraseña y continuar con la instalación, los navegadores y editores, la red NAT y solo-anfitrión, SSH, el archivo ~/codigo_sprint1.txt y la instantánea instalacion-limpia con la VM apagada.</p>
     </section>
 
     <section class="bloque-evidencia">
-      <img src="evidencias/sprint1/instalacion.png" alt="Revisión de almacenamiento y aviso de controlador gráfico VMSVGA en g08_grafica">
+      <img src="evidencias/sprint1/maquinafuncional.png" alt="Revisión de almacenamiento y aviso de controlador gráfico VMSVGA en g08_grafica">
       <p>Revisamos la configuración de almacenamiento y pantalla donde el controlador IDE figura como Vacío y el disco virtual g08_grafica_____.vdi (formato VDI, Puerto SATA 0, conectado a g08_grafica) permanece vinculado; hicimos esto porque tras las etapas iniciales de creación de hardware, carga de la ISO, inicio del instalador y creación de usuario es necesario comprobar la integridad del disco virtual y el estado de los dispositivos antes de avanzar con los demás puntos del sprint, para que la máquina virtual conserve su almacenamiento base sin conflictos y se atienda el aviso de la página Pantalla sobre el controlador gráfico distinto al recomendado (VMSVGA) evitando fallos visuales o bloqueos en el entorno gráfico, y lo realizamos accediendo a la configuración de g08_grafica en VirtualBox.</p>
     </section>
 
     <section class="bloque-evidencia">
-      <img src="evidencias/sprint1/partefinal.png" alt="Verificación de particiones y espacio en disco con lsblk y df -h en Pop!_OS">
+      <img src="evidencias/sprint1/partefinal.jpng" alt="Verificación de particiones y espacio en disco con lsblk y df -h en Pop!_OS">
       <p>Para dar continuidad al montaje y comprobación de g08-grafica (Pop!_OS 24.04 LTS) en VirtualBox durante el Sprint 1 del Grupo 08, revisamos en la terminal la estructura de bloques y el espacio disponible mediante lsblk y df -h; hicimos esto porque tras configurar el hardware, cargar la ISO, iniciar el instalador y revisar el almacenamiento y la pantalla en VirtualBox es necesario validar el estado real de las particiones y el espacio libre del sistema, para que confirmemos que el sistema base está operativo y con margen suficiente antes de continuar con los demás requisitos del Sprint 1 (instalación de herramientas/aplicaciones, configuración de red NAT y solo-anfitrión, conexión SSH hacia g08-consola, registro de ~/codigo_sprint1.txt y toma de la instantánea instalacion-limpia con la VM apagada), y lo realizamos abriendo la terminal en Pop!_OS y ejecutando lsblk y df -h para inspeccionar directamente las particiones y el uso de disco.</p>
     </section>
   </main>
