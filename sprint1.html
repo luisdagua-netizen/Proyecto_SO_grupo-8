@@ -26,6 +26,31 @@
       margin: 4px 0;
       font-size: 14px;
     }
+    .tabla-vm-wrap {
+      max-width: 920px;
+      margin: 18px auto 0 auto;
+      overflow-x: auto;
+    }
+    .tabla-vm {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.96);
+      color: #111827;
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 14px;
+      text-align: left;
+    }
+    .tabla-vm th,
+    .tabla-vm td {
+      padding: 9px 12px;
+      border: 1px solid #d1d5db;
+    }
+    .tabla-vm th {
+      background: #1e3a8a;
+      color: #ffffff;
+      width: 34%;
+    }
     main {
       max-width: 920px;
       margin: 24px auto;
@@ -84,6 +109,36 @@
   <header>
     <h1>Sprint 1 · Maquina virtual pop</h1>
     <p>Proyecto Final · Sistemas Operativos · Grupo 08</p>
+
+    <div class="tabla-vm-wrap">
+      <table class="tabla-vm">
+        <tr>
+          <th>Máquina virtual</th>
+          <td>g08-grafica / g08_grafica</td>
+        </tr>
+        <tr>
+          <th>Sistema operativo e ISO</th>
+          <td>Pop!_OS 24.04 LTS (pop-os_24.04_amd64_generic_22.iso · 2,87 GB)</td>
+        </tr>
+        <tr>
+          <th>Hipervisor y arranque</th>
+          <td>Oracle VirtualBox · Use EFI activo</td>
+        </tr>
+        <tr>
+          <th>RAM y CPU asignadas</th>
+          <td>4096 MB (4 GB) de RAM · 2 CPUs</td>
+        </tr>
+        <tr>
+          <th>Almacenamiento y particiones</th>
+          <td>Disco VDI de ~26 GB (25,97 GB en asistente / 20,00 GB reportados en detalles SATA; /boot en sda1, raíz en /dev/mapper/data-root, swap/zram0)</td>
+        </tr>
+        <tr>
+          <th>Usuario de prueba en consola</th>
+          <td>luisfernando (pop-os)</td>
+        </tr>
+      </table>
+    </div>
+
     <div class="no-print">
       <a class="btn" href="index.html">Volver al inicio</a>
       <button class="btn" onclick="window.print()">Guardar o imprimir en PDF</button>
