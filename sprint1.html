@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Informe Técnico — Sprint 1: Montaje · Grupo 08</title>
+  <title>Sprint 1: Montaje de Entorno Virtual · Grupo 08</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -12,27 +12,38 @@
       color: #111827;
       line-height: 1.65;
     }
+    header {
+      background: linear-gradient(120deg, #1e3a8a, #991b1b);
+      color: #ffffff;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 6px 0;
+      font-size: 26px;
+    }
+    header p {
+      margin: 4px 0;
+      font-size: 14px;
+    }
     main {
       max-width: 940px;
       margin: 24px auto;
       padding: 0 16px;
     }
-    .titulo-informe {
+    .bloque-vms {
       background: #ffffff;
       border-radius: 8px;
       padding: 22px;
       margin-bottom: 24px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
-    .titulo-informe h1 {
-      margin: 0 0 6px 0;
-      font-size: 26px;
+    .bloque-vms h2 {
+      margin: 0 0 14px 0;
+      font-size: 20px;
       color: #1e3a8a;
-    }
-    .titulo-informe .subtitulo {
-      margin: 4px 0 16px 0;
-      font-size: 14px;
-      color: #4b5563;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 8px;
     }
     .tabla-vm-wrap {
       overflow-x: auto;
@@ -58,7 +69,7 @@
       color: #ffffff;
       width: 30%;
     }
-    .informe-tecnico {
+    .texto-sprint {
       background: #f9fafb;
       border: 1px solid #e5e7eb;
       border-left: 4px solid #1e3a8a;
@@ -66,16 +77,16 @@
       padding: 16px 18px;
       margin-top: 14px;
     }
-    .informe-tecnico h2 {
+    .texto-sprint h3 {
       margin: 0 0 10px 0;
       font-size: 18px;
       color: #1e3a8a;
     }
-    .informe-tecnico p {
+    .texto-sprint p {
       margin: 0 0 12px 0;
       text-align: justify;
     }
-    .informe-tecnico p:last-child {
+    .texto-sprint p:last-child {
       margin-bottom: 0;
     }
     .seccion-sprint {
@@ -124,7 +135,7 @@
       border: none;
       cursor: pointer;
       font-size: 14px;
-      margin: 14px 8px 0 0;
+      margin: 10px 6px 0 6px;
     }
     .btn:hover {
       background: #172554;
@@ -136,14 +147,14 @@
       body {
         background: #ffffff;
       }
-      .titulo-informe,
+      .bloque-vms,
       .seccion-sprint {
         box-shadow: none;
         padding: 0;
         margin-bottom: 18px;
       }
       .bloque-evidencia,
-      .informe-tecnico {
+      .texto-sprint {
         box-shadow: none;
         border: 1px solid #e5e7eb;
         page-break-inside: avoid;
@@ -152,10 +163,18 @@
   </style>
 </head>
 <body>
+  <header>
+    <h1>Sprint 1: Montaje de Entorno Virtual</h1>
+    <p>Proyecto Final · Sistemas Operativos · Grupo 08</p>
+    <div class="no-print">
+      <a class="btn" href="index.html">Volver al inicio</a>
+      <button class="btn" onclick="window.print()">Guardar o imprimir en PDF</button>
+    </div>
+  </header>
+
   <main>
-    <div class="titulo-informe">
-      <h1>Informe Técnico · Sprint 1: Montaje de Entorno Virtual</h1>
-      <p class="subtitulo">Proyecto Final · Sistemas Operativos · Grupo 08</p>
+    <section class="bloque-vms">
+      <h2>Información de las máquinas virtuales</h2>
 
       <div class="tabla-vm-wrap">
         <table class="tabla-vm">
@@ -178,18 +197,13 @@
         </table>
       </div>
 
-      <section class="informe-tecnico">
-        <h2>Informe Técnico del Sprint 1</h2>
-        <p><strong>Resumen ejecutivo del montaje:</strong> Documentamos el proceso de montaje, configuración y verificación del entorno virtual del Grupo 08 en Oracle VirtualBox para el Sprint 1, contemplando la máquina virtual gráfica <code>g08-grafica</code> (Pop!_OS 24.04 LTS) y la máquina virtual en modo consola <code>g08-consola</code> (AlmaLinux), junto con su interconexión de red, acceso remoto por SSH y puntos de restauración limpios.</p>
-        <p><strong>Arquitectura de máquinas virtuales y particionado:</strong> En <code>g08-grafica</code> se definieron 4096 MB (4 GB) de RAM, 2 CPUs, arranque EFI y almacenamiento configurado mediante particionado manual (<code>/</code>, <code>swap</code> y <code>/home</code>), complementado con la instalación de dos navegadores y dos editores; en <code>g08-consola</code> se estableció una configuración orientada a administración en consola con 2 CPUs, 2048 MB (2 GB) de RAM para el sprint, disco de 25 GB, particionado manual (<code>/</code>, <code>swap</code>, <code>/home</code> y <code>/var</code>) y las herramientas <code>make</code>, <code>rsync</code>, <code>curl</code>, <code>git</code> y <code>wget</code>.</p>
-        <p><strong>Conectividad, administración remota y control de estado:</strong> Ambas máquinas virtuales se configuraron con dos adaptadores de red (Adaptador 1 en NAT para salida a internet y Adaptador 2 en Red solo-anfitrión para comunicación local entre ellas), verificando direccionamiento y conectividad mutua, estableciendo sesión SSH desde <code>g08-grafica</code> hacia <code>g08-consola</code> y registrando en cada máquina apagada la instantánea <code>instalacion-limpia</code>, además de dejar el espacio para el archivo <code>~/codigo_sprint1.txt</code> y la ficha de versión en el repositorio.</p>
-      </section>
-
-      <div class="no-print">
-        <a class="btn" href="index.html">Volver al inicio</a>
-        <button class="btn" onclick="window.print()">Guardar o imprimir en PDF</button>
+      <div class="texto-sprint">
+        <h3>Sprint 1</h3>
+        <p>Documentamos el proceso de montaje, configuración y verificación del entorno virtual del Grupo 08 en Oracle VirtualBox para el Sprint 1, contemplando la máquina virtual gráfica <code>g08-grafica</code> (Pop!_OS 24.04 LTS) y la máquina virtual en modo consola <code>g08-consola</code> (AlmaLinux), junto con su interconexión de red, acceso remoto por SSH y puntos de restauración limpios.</p>
+        <p>En <code>g08-grafica</code> se definieron 4096 MB (4 GB) de RAM, 2 CPUs, arranque EFI y almacenamiento configurado mediante particionado manual (<code>/</code>, <code>swap</code> y <code>/home</code>), complementado con la instalación de dos navegadores y dos editores; en <code>g08-consola</code> se estableció una configuración orientada a administración en consola con 2 CPUs, 2048 MB (2 GB) de RAM para el sprint, disco de 25 GB, particionado manual (<code>/</code>, <code>swap</code>, <code>/home</code> y <code>/var</code>) y las herramientas <code>make</code>, <code>rsync</code>, <code>curl</code>, <code>git</code> y <code>wget</code>.</p>
+        <p>Ambas máquinas virtuales se configuraron con dos adaptadores de red (Adaptador 1 en NAT para salida a internet y Adaptador 2 en Red solo-anfitrión para comunicación local entre ellas), verificando direccionamiento y conectividad mutua, estableciendo sesión SSH desde <code>g08-grafica</code> hacia <code>g08-consola</code> y registrando en cada máquina apagada la instantánea <code>instalacion-limpia</code>, además de dejar el espacio para el archivo <code>~/codigo_sprint1.txt</code> y la ficha de versión en el repositorio.</p>
       </div>
-    </div>
+    </section>
 
     <!-- 1. VM GRÁFICA -->
     <section class="seccion-sprint">
