@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sprint 1 — Sistemas Operativos · Grupo 08</title>
+  <title>Sprint 1: Montaje — Sistemas Operativos · Grupo 08</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -32,16 +32,34 @@
     .tarjeta {
       background: #FFF;
       border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
     .tarjeta h2 {
       margin-top: 0;
+      color: #1e3a8a;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 8px;
     }
-    .tarjeta h3 {
-      margin-top: 18px;
-      margin-bottom: 6px;
+    .evidencia {
+      background: #f9fafb;
+      border-left: 4px solid #1e3a8a;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .evidencia p {
+      margin: 0 0 12px 0;
+      text-align: justify;
+    }
+    .evidencia img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      margin: 0 auto;
     }
     .btn {
       display: inline-block;
@@ -50,111 +68,89 @@
       padding: 10px 16px;
       border-radius: 6px;
       text-decoration: none;
-      margin-top: 10px;
+      margin: 10px 6px 0 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
     }
     .btn:hover {
       background: #172554;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-    }
-    th, td {
-      border: 1px solid #d1d5db;
-      padding: 10px;
-      text-align: left;
-    }
-    th {
-      background: #f3f4f6;
-    }
-    .evidencia {
-      margin-top: 14px;
-    }
-    .evidencia img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 6px;
-      border: 1px solid #d1d5db;
-      margin-top: 6px;
+    @media print {
+      .no-print {
+        display: none;
+      }
+      body {
+        background: #FFF;
+      }
+      .tarjeta {
+        box-shadow: none;
+        padding: 0;
+      }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Sprint 1: Montaje y Evidencias</h1>
+    <h1>Informe Técnico · Sprint 1: Montaje</h1>
     <p>Proyecto Final · Sistemas Operativos · Grupo 08</p>
+    <p>Universidad del Valle · Tecnología en Desarrollo de Software · Semestre 2 - 2026</p>
     <p>Integrantes: Jesús David Ramírez, Luis Fernando Dagua y Miguel Ángel Perdomo</p>
-    <a class="btn" href="index.html">← Volver al inicio</a>
+    <div class="no-print">
+      <a class="btn" href="index.html">← Volver al inicio</a>
+      <button class="btn" onclick="window.print()">Guardar / Imprimir como PDF</button>
+    </div>
   </header>
 
   <main>
     <section class="tarjeta">
-      <h2>1. Resumen de Máquinas Virtuales</h2>
-      <p>Configuración de <code>g08-grafica</code> (Pop!_OS 24.04 LTS) y <code>g08-consola</code> (AlmaLinux) en VirtualBox con particionado manual, doble adaptador de red, SSH e instantánea <code>instalacion-limpia</code>.</p>
-      <table>
-        <thead>
-          <tr>
-            <th>Aspecto</th>
-            <th><code>g08-grafica</code> (Pop!_OS)</th>
-            <th><code>g08-consola</code> (AlmaLinux)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Disco virtual</td>
-            <td>20 GB (VDI)</td>
-            <td>20 GB (VDI)</td>
-          </tr>
-          <tr>
-            <td>Red</td>
-            <td>NAT + Solo-anfitrión</td>
-            <td>NAT + Solo-anfitrión</td>
-          </tr>
-          <tr>
-            <td>Instantánea</td>
-            <td><code>instalacion-limpia</code></td>
-            <td><code>instalacion-limpia</code></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+      <h2>Registro secuencial de montaje y verificación</h2>
 
-    <section class="tarjeta">
-      <h2>2. Particionado y Verificación de Disco</h2>
-      <p>Comprobación de particiones y espacio disponible mediante <code>lsblk</code> y <code>df -h</code>, además de revisión de red con <code>ip br a</code>.</p>
       <div class="evidencia">
-        <h3>Particiones en g08-grafica</h3>
-        <img src="evidencias/sprint1/ParticionesGrafica.png" alt="Particiones en g08-grafica">
+        <p><strong>Evidencia 1 — Especificación de hardware en VirtualBox:</strong> Para iniciar el montaje del entorno gráfico del Grupo 08 en el Sprint 1, configuramos la máquina virtual con <strong>4096 MB</strong> de memoria base (4 GB), <strong>2 CPUs</strong>, un disco virtual de <strong>25,97 GB</strong> y la casilla <strong>Use EFI</strong> activada; realizamos esto <strong>porque</strong> el sistema operativo Pop!_OS requiere recursos suficientes de cómputo y almacenamiento para ejecutar su entorno gráfico con fluidez, <strong>para que</strong> la máquina virtual cumpla las especificaciones técnicas del proyecto y arranque bajo arquitectura EFI moderna sin cuellos de botella, <strong>y lo hicimos</strong> mediante el asistente <em>New Virtual Machine → Specify virtual hardware</em> de Oracle VirtualBox antes de cargar el medio de instalación.</p>
+        <img src="evidencias/sprint1/Captura%20de%20pantalla%202026-11-24%20225459.png" alt="Configuración de hardware en VirtualBox con 4096 MB RAM, 2 CPU, 25,97 GB y Use EFI">
       </div>
-      <div class="evidencia">
-        <h3>Particiones e interfaces en g08-consola</h3>
-        <img src="evidencias/sprint1/ParticionesConsola-ip%20br%20a.png" alt="Particiones e IP en g08-consola">
-      </div>
-    </section>
 
-    <section class="tarjeta">
-      <h2>3. Red (NAT y Solo-Anfitrión), SSH e Instantáneas</h2>
-      <p>Verificación de adaptadores de red en ambas máquinas virtuales, comunicación por red interna / SSH y creación de las instantáneas base.</p>
       <div class="evidencia">
-        <h3>Adaptadores de red en g08-grafica</h3>
-        <img src="evidencias/sprint1/red1Grafica.png" alt="Adaptador 1 en g08-grafica">
-        <img src="evidencias/sprint1/red2Grafica.png" alt="Adaptador 2 en g08-grafica">
+        <p><strong>Evidencia 2 — Montaje de la imagen ISO en el almacenamiento de <code>g08_grafica</code>:</strong> Dando continuidad a la definición del hardware anterior, accedimos a la configuración de la máquina virtual <code>g08_grafica</code> y cargamos la imagen <code>pop-os_24.04_amd64_generic_22.iso</code> (2,87 GB) en el controlador IDE junto al disco virtual <code>.vdi</code> conectado en SATA; realizamos esto <strong>porque</strong> la máquina virtual recién creada necesita un medio óptico de arranque con la distribución Linux asignada al grupo, <strong>para que</strong> el sistema inicie el instalador de Pop!_OS 24.04 LTS y permita instalarlo sobre el disco virtual asignado, <strong>y lo hicimos</strong> entrando a <em>Configuración → Almacenamiento</em> en VirtualBox y seleccionando el archivo ISO en la unidad óptica primaria.</p>
+        <img src="evidencias/sprint1/Captura%20de%20pantalla%202026-12-01%20124801.png" alt="Configuración de almacenamiento en VirtualBox para g08_grafica con pop-os_24.04_amd64_generic_22.iso">
       </div>
+
       <div class="evidencia">
-        <h3>Adaptadores de red en g08-consola</h3>
-        <img src="evidencias/sprint1/red1Consola.png" alt="Adaptador 1 en g08-consola">
-        <img src="evidencias/sprint1/red2Consola.png" alt="Adaptador 2 en g08-consola">
+        <p><strong>Evidencia 3 — Inicio del instalador de Pop!_OS 24.04 LTS y selección de idioma:</strong> Continuando tras el montaje de la ISO en VirtualBox, encendimos la máquina virtual <code>g08-grafica</code> e iniciamos el asistente gráfico <em>Install Pop!_OS 24.04 LTS</em> en la selección de idioma (<em>Spanish</em>) y región (<em>Colombia</em>); realizamos esto <strong>porque</strong> es necesario configurar la localización del sistema operativo antes de proceder con la estructura del disco y la cuenta de usuario, <strong>para que</strong> el entorno gráfico quede correctamente adaptado al idioma y formato regional requeridos para el trabajo del proyecto, <strong>y lo hicimos</strong> ejecutando la máquina virtual desde VirtualBox y seleccionando el idioma y país en la ventana inicial del instalador.</p>
+        <img src="evidencias/sprint1/image_bd8e70.jpg" alt="Asistente de instalación de Pop!_OS 24.04 LTS en pantalla de selección de idioma y región">
       </div>
+
       <div class="evidencia">
-        <h3>Red interna y SSH</h3>
-        <img src="evidencias/sprint1/RedinternaSSH.png" alt="Conexión por red interna y SSH">
+        <p><strong>Evidencia 4 — Creación de la cuenta de usuario en Pop!_OS 24.04 LTS:</strong> Siguiendo el flujo del asistente de instalación después de configurar el idioma, la región y el particionado del disco, completamos la pantalla <em>Create User Account</em> registrando el nombre completo y el nombre de usuario principal en minúscula; realizamos esto <strong>porque</strong> el sistema requiere una cuenta administrativa personal que defina el directorio <code>/home</code> y cumpla la convención de nombres del Sprint 1, <strong>para que</strong> podamos administrar la máquina virtual, instalar paquetes y ejecutar los comandos de verificación con nuestro usuario propio, <strong>y lo hicimos</strong> ingresando los datos del usuario en el asistente de <em>Install Pop!_OS 24.04 LTS</em> antes de finalizar la extracción de archivos del sistema.</p>
+        <img src="evidencias/sprint1/image_bde523.jpg" alt="Pantalla Create User Account en el instalador de Pop!_OS 24.04 LTS">
       </div>
+
       <div class="evidencia">
-        <h3>Instantáneas instalacion-limpia</h3>
-        <img src="evidencias/sprint1/instantaneaGrafica.png" alt="Instantánea en g08-grafica">
-        <img src="evidencias/sprint1/instantaneaConsola.png" alt="Instantánea en g08-consola">
+        <p><strong>Evidencia 5 — Revisión de almacenamiento y controlador gráfico en <code>g08_grafica</code>:</strong> Para dar continuidad al montaje de <code>g08_grafica</code> en VirtualBox, verificamos en el apartado <em>Almacenamiento</em> que el controlador IDE figura como <em>Vacío</em> y el disco virtual <code>g08_grafica_____.vdi</code> (formato VDI, Puerto SATA 0, conectado a <code>g08_grafica</code>) permanece vinculado; realizamos esto <strong>porque</strong> tras completar las etapas iniciales de instalación conviene comprobar el estado de los dispositivos virtuales y revisar la advertencia inferior de la página <em>Pantalla</em> sobre el controlador gráfico (<code>VMSVGA</code>), <strong>para que</strong> el disco virtual arranque directamente desde el sistema instalado sin interferencia de medios ópticos y manteniendo estabilidad visual, <strong>y lo hicimos</strong> inspeccionando los controladores IDE y SATA y el panel de avisos en la configuración de VirtualBox.</p>
+        <img src="evidencias/sprint1/Captura%20de%20pantalla%202026-12-02%20151347.png" alt="Revisión de almacenamiento y aviso de controlador gráfico VMSVGA en g08_grafica">
       </div>
+
+      <div class="evidencia">
+        <p><strong>Evidencia 6 — Verificación de particiones y espacio en disco en Pop!_OS (<code>g08-grafica</code>):</strong> Dando continuidad a la comprobación del sistema operativo instalado en <code>g08-grafica</code>, ejecutamos en la terminal (<code>luisfernando@pop-os:~$</code>) los comandos <code>lsblk</code> y <code>df -h</code> para inspeccionar el árbol de bloques y el espacio disponible en cada punto de montaje; realizamos esto <strong>porque</strong> el Sprint 1 exige validar la distribución de las particiones (<code>/boot</code>, volumen raíz en <code>/dev/mapper/data-root</code>, swap/<code>zram0</code> y montajes <code>tmpfs</code>) y confirmar el espacio libre en disco, <strong>para que</strong> quede demostrado que el almacenamiento quedó bien estructurado y con capacidad suficiente para las siguientes fases del proyecto, <strong>y lo hicimos</strong> abriendo la consola de Pop!_OS y consultando los dispositivos de bloque y sistemas de archivos montados.</p>
+        <img src="evidencias/sprint1/image_bdff47.jpg" alt="Verificación de particiones y uso de disco con lsblk y df -h en Pop!_OS">
+      </div>
+
+      <!-- ESPACIO LISTO PARA LA EVIDENCIA 7 -->
+      <!--
+      <div class="evidencia">
+        <p><strong>Evidencia 7 — [Título del paso 7]:</strong> [Párrafo único explicando qué se hizo, por qué, para qué y cómo].</p>
+        <img src="evidencias/sprint1/NOMBRE_IMAGEN_7.png" alt="Descripción evidencia 7">
+      </div>
+      -->
+
+      <!-- ESPACIO LISTO PARA LA EVIDENCIA 8 -->
+      <!--
+      <div class="evidencia">
+        <p><strong>Evidencia 8 — [Título del paso 8]:</strong> [Párrafo único explicando qué se hizo, por qué, para qué y cómo].</p>
+        <img src="evidencias/sprint1/NOMBRE_IMAGEN_8.png" alt="Descripción evidencia 8">
+      </div>
+      -->
     </section>
   </main>
 </body>
