@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sprint 1: Montaje — Maquina virtual pop · Grupo 08</title>
+  <title>Sprint 1: Montaje — Sistemas Operativos · Grupo 08</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -27,14 +27,14 @@
       font-size: 14px;
     }
     .tabla-vm-wrap {
-      max-width: 920px;
+      max-width: 940px;
       margin: 18px auto 0 auto;
       overflow-x: auto;
     }
     .tabla-vm {
       width: 100%;
       border-collapse: collapse;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       color: #111827;
       border-radius: 8px;
       overflow: hidden;
@@ -49,19 +49,36 @@
     .tabla-vm th {
       background: #1e3a8a;
       color: #ffffff;
-      width: 34%;
+      width: 30%;
     }
     main {
-      max-width: 920px;
+      max-width: 940px;
       margin: 24px auto;
       padding: 0 16px;
     }
-    .bloque-evidencia {
+    .seccion-sprint {
       background: #ffffff;
       border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 20px;
+      padding: 22px;
+      margin-bottom: 24px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .seccion-sprint h2 {
+      margin: 0 0 18px 0;
+      color: #1e3a8a;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 8px;
+      font-size: 20px;
+    }
+    .bloque-evidencia {
+      background: #f9fafb;
+      border-left: 4px solid #1e3a8a;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .bloque-evidencia:last-child {
+      margin-bottom: 0;
     }
     .bloque-evidencia img {
       display: block;
@@ -69,7 +86,7 @@
       height: auto;
       border-radius: 6px;
       border: 1px solid #d1d5db;
-      margin: 0 auto 14px auto;
+      margin: 0 auto 12px auto;
     }
     .bloque-evidencia p {
       margin: 0;
@@ -97,6 +114,11 @@
       body {
         background: #ffffff;
       }
+      .seccion-sprint {
+        box-shadow: none;
+        padding: 0;
+        margin-bottom: 18px;
+      }
       .bloque-evidencia {
         box-shadow: none;
         border: 1px solid #e5e7eb;
@@ -107,34 +129,26 @@
 </head>
 <body>
   <header>
-    <h1>Sprint 1 · Maquina virtual pop</h1>
+    <h1>Sprint 1 · Montaje de Entorno Virtual</h1>
     <p>Proyecto Final · Sistemas Operativos · Grupo 08</p>
 
     <div class="tabla-vm-wrap">
       <table class="tabla-vm">
         <tr>
-          <th>Máquina virtual</th>
-          <td>g08-grafica / g08_grafica</td>
+          <th>VM Gráfica (<code>g08-grafica</code>)</th>
+          <td>Pop!_OS 24.04 LTS · 4096 MB (4 GB) RAM · 2 CPUs · Disco ~25–26 GB · Arranque EFI · Particiones manuales (<code>/</code>, <code>swap</code>, <code>/home</code>) · 2 navegadores y 2 editores</td>
         </tr>
         <tr>
-          <th>Sistema operativo e ISO</th>
-          <td>Pop!_OS 24.04 LTS (pop-os_24.04_amd64_generic_22.iso · 2,87 GB)</td>
+          <th>VM Consola (<code>g08-consola</code>)</th>
+          <td>AlmaLinux · 2048 MB (2 GB) RAM en Sprint 1 · 2 CPUs · Disco 25 GB · Particiones manuales (<code>/</code>, <code>swap</code>, <code>/home</code>, <code>/var</code>) · Herramientas: <code>make</code>, <code>rsync</code>, <code>curl</code>, <code>git</code>, <code>wget</code></td>
         </tr>
         <tr>
-          <th>Hipervisor y arranque</th>
-          <td>Oracle VirtualBox · Use EFI activo</td>
+          <th>Red y acceso remoto</th>
+          <td>Adaptador 1 en NAT (internet) y Adaptador 2 en Red solo-anfitrión (comunicación interna entre VMs) · Verificación con <code>ip a</code>/<code>ip br a</code>, <code>ping</code> y conexión <code>SSH</code> desde <code>g08-grafica</code> a <code>g08-consola</code></td>
         </tr>
         <tr>
-          <th>RAM y CPU asignadas</th>
-          <td>4096 MB (4 GB) de RAM · 2 CPUs</td>
-        </tr>
-        <tr>
-          <th>Almacenamiento y particiones</th>
-          <td>Disco VDI de ~26 GB (25,97 GB en asistente / 20,00 GB reportados en detalles SATA; /boot en sda1, raíz en /dev/mapper/data-root, swap/zram0)</td>
-        </tr>
-        <tr>
-          <th>Usuario de prueba en consola</th>
-          <td>luisfernando (pop-os)</td>
+          <th>Instantáneas y evidencias</th>
+          <td>Instantánea <code>instalacion-limpia</code> en ambas VMs apagadas · Archivo <code>~/codigo_sprint1.txt</code> · Ficha de versión y evidencias en GitHub Pages</td>
         </tr>
       </table>
     </div>
@@ -146,34 +160,99 @@
   </header>
 
   <main>
-    <section class="bloque-evidencia">
-      <img src="evidencias/sprint1/ajustes.png" alt="Asistente New Virtual Machine - Specify virtual hardware en VirtualBox">
-      <p>En esta primera captura se muestra el asistente New Virtual Machine → Specify virtual hardware de VirtualBox, donde se definen los recursos iniciales de la máquina virtual: 4096 MB (4 GB) de memoria base, 2 CPUs, un disco virtual de 25,97 GB y la casilla Use EFI activada, lo que cumple con las especificaciones de hardware y disco para la máquina virtual gráfica.</p>
+    <!-- 1. VM GRÁFICA -->
+    <section class="seccion-sprint">
+      <h2>1. VM Gráfica — <code>g08-grafica</code> (Pop!_OS)</h2>
+
+      <div class="bloque-evidencia">
+        <img src="evidencias/sprint1/ajustes.png" alt="Especificación de hardware en VirtualBox para g08-grafica">
+        <p>Definimos los recursos iniciales de hardware de la máquina virtual en VirtualBox (4096 MB de RAM, 2 CPUs, disco de 25,97 GB y arranque Use EFI); hicimos esto porque Pop!_OS requiere recursos de cómputo y almacenamiento adecuados para su entorno gráfico y arranque moderno, para que la máquina virtual cumpla con los parámetros base del Sprint 1, y lo realizamos en el asistente de creación de la VM en VirtualBox.</p>
+      </div>
+
+      <div class="bloque-evidencia">
+        <img src="evidencias/sprint1/maquina.png" alt="Configuración de almacenamiento con ISO de Pop!_OS en g08_grafica">
+        <p>Cargamos la imagen ISO de Pop!_OS en el almacenamiento de <code>g08_grafica</code> manteniendo el disco virtual asociado; hicimos esto porque el equipo virtual necesita un medio de instalación para iniciar el sistema operativo, para que podamos ejecutar el instalador sobre el disco asignado, y lo realizamos desde la configuración de Almacenamiento de la máquina virtual apagada en VirtualBox.</p>
+      </div>
+
+      <div class="bloque-evidencia">
+        <img src="evidencias/sprint1/inicio.jpeg" alt="Inicio de g08-grafica y selección de idioma en el instalador de Pop!_OS">
+        <p>Iniciamos la máquina virtual <code>g08-grafica</code> y abrimos el instalador de Pop!_OS para configurar idioma y región; hicimos esto porque es el primer paso del asistente gráfico una vez arranca el medio de instalación, para que el entorno y la localización queden configurados según el grupo, y lo realizamos arrancando la VM y seleccionando los parámetros regionales en el instalador.</p>
+      </div>
+
+      <div class="bloque-evidencia">
+        <img src="evidencias/sprint1/usuario.jpeg" alt="Pantalla Create User Account en el instalador de Pop!_OS">
+        <p>Configuramos la cuenta de usuario principal en el instalador de Pop!_OS; hicimos esto porque el sistema requiere un usuario inicial que defina el directorio personal y permita administrar el equipo, para que trabajemos con nuestra cuenta y carpeta de usuario configurada, y lo realizamos completando los campos de usuario en el asistente de instalación.</p>
+      </div>
+
+      <div class="bloque-evidencia">
+        <img src="evidencias/sprint1/ParticionesGrafica.png" alt="Particiones y almacenamiento de g08-grafica en Pop!_OS">
+        <p>Realizamos y verificamos el particionado manual de <code>g08-grafica</code> (<code>/</code>, <code>swap</code> y <code>/home</code>) junto con la justificación del tamaño elegido para cada partición ([explicar aquí en una frase el tamaño de /, swap y /home]); hicimos esto porque el Sprint 1 prohíbe el particionado automático y exige separar responsabilidades del sistema, para que cada partición tenga espacio acorde a su función, y lo realizamos configurando manualmente cada punto de montaje y verificando su estructura.</p>
+      </div>
+
+      <div class="bloque-evidencia">
+        <img src="evidencias/sprint1/maquinafuncional.png" alt="Configuración de almacenamiento y pantalla en g08_grafica">
+        <p>Revisamos el estado del almacenamiento y los parámetros de configuración de <code>g08_grafica</code> en VirtualBox; hicimos esto porque conviene verificar los dispositivos vinculados y el comportamiento gráfico de la máquina virtual, para que el sistema opere de forma estable sin conflictos de disco o pantalla, y lo realizamos inspeccionando la ventana de configuración de la VM en VirtualBox.</p>
+      </div>
+
+      <div class="bloque-evidencia">
+        <img src="evidencias/sprint1/Partefinal.jpeg" alt="Verificación con lsblk y df -h en Pop!_OS">
+        <p>Comprobamos las particiones, puntos de montaje y uso de espacio en disco desde la terminal de Pop!_OS mediante <code>lsblk</code> y <code>df -h</code> (además de validar <code>cat /etc/fstab</code> y la instalación de 2 navegadores y 2 editores); hicimos esto porque debemos confirmar en consola cómo quedó montado el almacenamiento y su capacidad disponible, para que quede respaldado técnicamente el estado de la VM gráfica, y lo realizamos ejecutando los comandos de verificación en la terminal del sistema.</p>
+      </div>
     </section>
 
-    <section class="bloque-evidencia">
-      <img src="evidencias/sprint1/maquina.png" alt="Configuración de almacenamiento de g08_grafica con la ISO de Pop!_OS 24.04">
-      <p>Una vez definidos los recursos de hardware en la ventana inicial (4096 MB de RAM, 2 CPUs, disco de 25,97 GB y arranque Use EFI), se entra a la configuración de la máquina virtual g08_grafica (en estado Apagada) y, en el apartado Almacenamiento, se carga la imagen pop-os_24.04_amd64_generic_22.iso (2,87 GB) en el Controlador IDE, manteniendo el disco virtual .vdi asociado en el Controlador SATA para arrancar el instalador de Pop!_OS.</p>
+    <!-- 2. VM CONSOLA -->
+    <section class="seccion-sprint">
+      <h2>2. VM Consola — <code>g08-consola</code> (AlmaLinux)</h2>
+
+      <div class="bloque-evidencia">
+        <img src="evidencias/sprint1/ParticionesConsola-ip br a.png" alt="Particiones e interfaces de red en g08-consola">
+        <p>Verificamos el particionado manual de <code>g08-consola</code> (<code>/</code>, <code>swap</code>, <code>/home</code> y <code>/var</code>) y el estado de las interfaces de red con <code>ip br a</code> (junto con la justificación del tamaño de cada partición: [explicar en una frase por qué eligieron el tamaño de /, swap, /home y /var] y la instalación de <code>make</code>, <code>rsync</code>, <code>curl</code>, <code>git</code> y <code>wget</code>); hicimos esto porque la máquina de consola exige particiones manuales específicas, herramientas base y direccionamiento de red, para que el servidor cumpla los requisitos del Sprint 1, y lo realizamos inspeccionando particiones, paquetes y red en la consola de AlmaLinux.</p>
+      </div>
     </section>
 
-    <section class="bloque-evidencia">
-      <img src="evidencias/sprint1/inicio.jpeg" alt="Inicio de la VM g08_grafica e instalador de Pop!_OS 24.04 LTS">
-      <p>Primero definimos los recursos de hardware de la máquina virtual (4096 MB de RAM, 2 CPUs, disco de 25,97 GB y arranque Use EFI) y, tras encender la máquina virtual y superar los inconvenientes iniciales de arranque/pantalla negra, luego montamos la imagen pop-os_24.04_amd64_generic_22.iso (2,87 GB) en el almacenamiento de g08_grafica, logramos iniciar el entorno en vivo y abrir el asistente Install Pop!_OS 24.04 LTS para seleccionar idioma y región.</p>
+    <!-- 3. RED Y SSH -->
+    <section class="seccion-sprint">
+      <h2>3. Red Interna y Conexión SSH</h2>
+
+      <div class="bloque-evidencia">
+        <img src="evidencias/sprint1/red1Grafica.png" alt="Adaptador 1 de red en g08-grafica">
+        <p>Configuramos el primer adaptador de red de <code>g08-grafica</code> en modo NAT; hicimos esto porque la máquina virtual necesita acceso a internet desde la red anfitriona para descargar paquetes y actualizaciones, para que podamos instalar navegadores, editores y herramientas sin problemas, y lo realizamos en los ajustes de red de <code>g08-grafica</code> en VirtualBox.</p>
+      </div>
+
+      <div class="bloque-evidencia">
+        <img src="evidencias/sprint1/red2Grafica.png" alt="Adaptador 2 de red en g08-grafica">
+        <p>Configuramos el segundo adaptador de red de <code>g08-grafica</code> en modo Red solo-anfitrión; hicimos esto porque se requiere una red privada entre el anfitrión y las máquinas virtuales, para que <code>g08-grafica</code> y <code>g08-consola</code> se comuniquen directamente entre sí, y lo realizamos habilitando el segundo adaptador en Red solo-anfitrión dentro de VirtualBox.</p>
+      </div>
+
+      <div class="bloque-evidencia">
+        <img src="evidencias/sprint1/red1Consola.png" alt="Adaptador 1 de red en g08-consola">
+        <p>Configuramos el primer adaptador de red de <code>g08-consola</code> en modo NAT; hicimos esto porque la máquina de consola también requiere salida a internet para instalar las herramientas solicitadas (<code>make</code>, <code>rsync</code>, <code>curl</code>, <code>git</code> y <code>wget</code>), para que el gestor de paquetes funcione correctamente, y lo realizamos en la configuración del Adaptador 1 de <code>g08-consola</code> en VirtualBox.</p>
+      </div>
+
+      <div class="bloque-evidencia">
+        <img src="evidencias/sprint1/red2Consola.png" alt="Adaptador 2 de red en g08-consola">
+        <p>Configuramos el segundo adaptador de red de <code>g08-consola</code> en modo Red solo-anfitrión; hicimos esto porque ambas VMs deben compartir la misma red solo-anfitrión para intercambiar tráfico local, para que exista conectividad directa entre <code>g08-consola</code> y <code>g08-grafica</code>, y lo realizamos configurando el Adaptador 2 en Red solo-anfitrión en VirtualBox.</p>
+      </div>
+
+      <div class="bloque-evidencia">
+        <img src="evidencias/sprint1/RedinternaSSH.png" alt="Comunicación por red interna y sesión SSH abierta">
+        <p>Comprobamos la conectividad entre ambas máquinas virtuales por la red solo-anfitrión (con <code>ip a</code> y <code>ping</code> en ambos sentidos) y establecimos la conexión SSH desde <code>g08-grafica</code> hacia <code>g08-consola</code> manteniendo la sesión abierta; hicimos esto porque el Sprint 1 exige verificar que ambas VMs se ven entre sí y que se puede administrar remotamente la consola por SSH, para que quede comprobada la comunicación y el acceso remoto, y lo realizamos probando la red y abriendo la sesión <code>ssh</code> desde <code>g08-grafica</code> hacia <code>g08-consola</code>.</p>
+      </div>
     </section>
 
-    <section class="bloque-evidencia">
-      <img src="evidencias/sprint1/usuario.jpeg" alt="Pantalla Create User Account en Install Pop!_OS 24.04 LTS">
-      <p>Tras seleccionar el idioma y la región en el instalador de Pop!_OS 24.04 LTS y avanzar por el asistente (incluyendo el particionado manual del disco de ~26 GB para el Grupo 08), se llega a la pantalla Create User Account para definir el nombre completo y el nombre de usuario principal del sistema en g08-grafica antes de asignar contraseña y continuar con la instalación, los navegadores y editores, la red NAT y solo-anfitrión, SSH, el archivo ~/codigo_sprint1.txt y la instantánea instalacion-limpia con la VM apagada.</p>
-    </section>
+    <!-- 4. INSTANTÁNEAS -->
+    <section class="seccion-sprint">
+      <h2>4. Instantáneas <code>instalacion-limpia</code></h2>
 
-    <section class="bloque-evidencia">
-      <img src="evidencias/sprint1/maquinafuncional.png" alt="Revisión de almacenamiento y aviso de controlador gráfico VMSVGA en g08_grafica">
-      <p>Revisamos la configuración de almacenamiento y pantalla donde el controlador IDE figura como Vacío y el disco virtual g08_grafica_____.vdi (formato VDI, Puerto SATA 0, conectado a g08_grafica) permanece vinculado; hicimos esto porque tras las etapas iniciales de creación de hardware, carga de la ISO, inicio del instalador y creación de usuario es necesario comprobar la integridad del disco virtual y el estado de los dispositivos antes de avanzar con los demás puntos del sprint, para que la máquina virtual conserve su almacenamiento base sin conflictos y se atienda el aviso de la página Pantalla sobre el controlador gráfico distinto al recomendado (VMSVGA) evitando fallos visuales o bloqueos en el entorno gráfico, y lo realizamos accediendo a la configuración de g08_grafica en VirtualBox.</p>
-    </section>
+      <div class="bloque-evidencia">
+        <img src="evidencias/sprint1/instantaneaGrafica.png" alt="Instantánea instalacion-limpia de g08-grafica">
+        <p>Tomamos la instantánea llamada <code>instalacion-limpia</code> en <code>g08-grafica</code> con la máquina virtual apagada y la instalación terminada; hicimos esto porque necesitamos un punto de restauración limpio antes de cambios posteriores o pruebas avanzadas, para que podamos volver al estado inicial configurado del Sprint 1 cuando sea necesario, y lo realizamos desde la pestaña Instantáneas de VirtualBox con la VM apagada.</p>
+      </div>
 
-    <section class="bloque-evidencia">
-      <img src="evidencias/sprint1/Partefinal.jpeg" alt="Verificación de particiones y espacio en disco con lsblk y df -h en Pop!_OS">
-      <p>Para dar continuidad al montaje y comprobación de g08-grafica (Pop!_OS 24.04 LTS) en VirtualBox durante el Sprint 1 del Grupo 08, revisamos en la terminal la estructura de bloques y el espacio disponible mediante lsblk y df -h; hicimos esto porque tras configurar el hardware, cargar la ISO, iniciar el instalador y revisar el almacenamiento y la pantalla en VirtualBox es necesario validar el estado real de las particiones y el espacio libre del sistema, para que confirmemos que el sistema base está operativo y con margen suficiente antes de continuar con los demás requisitos del Sprint 1 (instalación de herramientas/aplicaciones, configuración de red NAT y solo-anfitrión, conexión SSH hacia g08-consola, registro de ~/codigo_sprint1.txt y toma de la instantánea instalacion-limpia con la VM apagada), y lo realizamos abriendo la terminal en Pop!_OS y ejecutando lsblk y df -h para inspeccionar directamente las particiones y el uso de disco.</p>
+      <div class="bloque-evidencia">
+        <img src="evidencias/sprint1/instantaneaConsola.png" alt="Instantánea instalacion-limpia de g08-consola">
+        <p>Tomamos la instantánea llamada <code>instalacion-limpia</code> en <code>g08-consola</code> con la máquina virtual apagada y la instalación terminada; hicimos esto porque la VM de consola también requiere un respaldo exacto del montaje limpio inicial, para que contemos con un estado base recuperable en ambas máquinas, y lo realizamos desde la pestaña Instantáneas de VirtualBox con <code>g08-consola</code> apagada.</p>
+      </div>
     </section>
   </main>
 </body>
