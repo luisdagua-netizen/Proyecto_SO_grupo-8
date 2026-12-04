@@ -113,6 +113,11 @@
     .bloque-evidencia:last-child {
       margin-bottom: 0;
     }
+    .bloque-evidencia h3 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      color: #1e3a8a;
+    }
     .bloque-evidencia img {
       display: block;
       max-width: 100%;
@@ -240,7 +245,7 @@
       <h2>2. VM Consola — <code>g08-consola</code> (AlmaLinux)</h2>
 
       <div class="bloque-evidencia">
-        <img src="evidencias/sprint1/particionesConsola.png" alt="Particiones e interfaces de red en g08-consola">
+        <img src="evidencias/sprint1/ParticionesConsola-ip br a.png" alt="Particiones e interfaces de red en g08-consola">
         <p>Verificamos el particionado manual de <code>g08-consola</code> (<code>/</code>, <code>swap</code>, <code>/home</code> y <code>/var</code>) y el estado de las interfaces de red con <code>ip br a</code> (junto con la justificación del tamaño de cada partición: [explicar en una frase por qué eligieron el tamaño de /, swap, /home y /var] y la instalación de <code>make</code>, <code>rsync</code>, <code>curl</code>, <code>git</code> y <code>wget</code>); hicimos esto porque la máquina de consola exige particiones manuales específicas, herramientas base y direccionamiento de red, para que el servidor cumpla los requisitos del Sprint 1, y lo realizamos inspeccionando particiones, paquetes y red en la consola de AlmaLinux.</p>
       </div>
     </section>
@@ -287,6 +292,17 @@
       <div class="bloque-evidencia">
         <img src="evidencias/sprint1/instantaneaConsola.png" alt="Instantánea instalacion-limpia de g08-consola">
         <p>Tomamos la instantánea llamada <code>instalacion-limpia</code> en <code>g08-consola</code> con la máquina virtual apagada y la instalación terminada; hicimos esto porque la VM de consola también requiere un respaldo exacto del montaje limpio inicial, para que contemos con un estado base recuperable en ambas máquinas, y lo realizamos desde la pestaña Instantáneas de VirtualBox con <code>g08-consola</code> apagada.</p>
+      </div>
+    </section>
+
+    <!-- 5. VIDEO DEL SPRINT 1 -->
+    <section class="seccion-sprint">
+      <h2>5. Video del Sprint 1</h2>
+
+      <div class="bloque-evidencia">
+        <h3>Sustentación en video (YouTube)</h3>
+        <p>Enlace al video del Sprint 1 del Grupo 08 en YouTube: <a href="https://youtu.be/uHz_fpS13UM?si=t9CsN1gapUmQbuTZ" target="_blank" rel="noopener noreferrer">https://youtu.be/uHz_fpS13UM?si=t9CsN1gapUmQbuTZ</a></p>
+        <p style="margin-top: 10px;"><a class="btn" href="https://youtu.be/uHz_fpS13UM?si=t9CsN1gapUmQbuTZ" target="_blank" rel="noopener noreferrer">Abrir video en YouTube</a></p>
       </div>
     </section>
   </main>
