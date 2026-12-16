@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-grupo08
+  labels:
+    app: app-grupo08
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app-grupo08
+  template:
+    metadata:
+      labels:
+        app: app-grupo08
+    spec:
+      containers:
+      - name: contenedor-grupo08
+        image: jesusdavid26/so-grupo08:1.0
+        command: ["sleep", "infinity"]
+
