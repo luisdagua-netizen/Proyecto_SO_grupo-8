@@ -24,20 +24,38 @@
     header p {
       margin: 4px 0;
     }
+    nav {
+      background: #111827;
+      padding: 10px 16px;
+      text-align: center;
+    }
+    nav a {
+      color: #f3f4f6;
+      text-decoration: none;
+      margin: 0 14px;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+    nav a:hover {
+      color: #93c5fd;
+    }
     main {
-      max-width: 900px;
+      max-width: 960px;
       margin: 24px auto;
       padding: 0 16px;
     }
     .tarjeta {
       background: #FFF;
       border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
     .tarjeta h2 {
       margin-top: 0;
+      color: #1e3a8a;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 6px;
     }
     .btn {
       display: inline-block;
@@ -47,12 +65,49 @@
       border-radius: 6px;
       text-decoration: none;
       margin-top: 10px;
+      margin-right: 8px;
+      font-weight: bold;
+      font-size: 0.92rem;
     }
     .btn:hover {
       background: #172554;
     }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th {
+      background: #1e3a8a;
+      color: #FFF;
+    }
+    tr:nth-child(even) {
+      background: #f9fafb;
+    }
+    .conclusion-box {
+      background: #f8fafc;
+      border-left: 4px solid #1e3a8a;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      border-radius: 4px;
+    }
+    .conclusion-box strong {
+      color: #991b1b;
+    }
     ul {
       padding-left: 20px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #6b7280;
+      font-size: 0.9rem;
     }
   </style>
 </head>
@@ -60,19 +115,128 @@
   <header>
     <h1>Proyecto Final · Sistemas Operativos · Grupo 08</h1>
     <p>Universidad del Valle · Tecnología en Desarrollo de Software · Semestre 2 - 2026</p>
-    <p>Integrantes: Jesús David Ramírez, Luis Fernando Dagua y Miguel Ángel Perdomo</p>
-    <a class="btn" href="https://github.com/luisdagua-netizen/Proyecto_SO_grupo-8">Ver repositorio en GitHub</a>
+    <p>Código de Grupo: <strong>ND08-3JTE</strong></p>
+    <a class="btn" href="https://github.com/luisdagua-netizen/Proyecto_SO_grupo-8" target="_blank">Ver repositorio en GitHub</a>
   </header>
 
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="sprint1.html">Sprint 1</a>
+    <a href="sprint2.html">Sprint 2</a>
+    <a href="sprint3.html">Sprint 3</a>
+  </nav>
+
   <main>
+    <!-- 1. OBJETIVO E INTEGRANTES CON ROLES -->
     <section class="tarjeta">
-      <h2>Planeación y versiones (Sprint 0)</h2>
+      <h2>Objetivo del Proyecto e Integrantes</h2>
+      <p><strong>Objetivo:</strong> Implementar, administrar y documentar una infraestructura completa basada en sistemas operativos Linux (entorno de escritorio y servidor de consola), abarcando desde el particionado e instalación limpia, configuración de redes y gestión de procesos/servicios, hasta el empaquetado de aplicaciones en contenedores con Docker y su orquestación en clústeres de Kubernetes mediante Minikube[cite: 2].</p>
+      
+      <h3>Integrantes y responsabilidades</h3>
       <ul>
-        <li><a href="plan/plan-de-trabajo.md">Plan de trabajo del Grupo 08</a></li>
-        <li><a href="plan/ficha-version.md">Ficha técnica de versiones</a></li>
+        <li><strong>Jesús David Ramírez:</strong> Construcción del <code>Dockerfile</code>, compilación y publicación de la imagen personalizada en Docker Hub (<code>jesusdavid26/so-grupo08:1.0</code>), despliegue del clúster en Minikube y documentación del Sprint 3.</li>
+        <li><strong>Luis Fernando Dagua:</strong> Configuración inicial del repositorio en GitHub Pages, montaje de máquinas virtuales, gestión de red NAT/Solo-anfitrión y estructuración de la documentación web del proyecto.</li>
+        <li><strong>Miguel Ángel Perdomo:</strong> Administración de usuarios y permisos, gestión de procesos, configuración de lanzadores y servicios en <code>g08-grafica</code> y <code>g08-consola</code>, y pruebas de validación.</li>
       </ul>
     </section>
 
+    <!-- 2. DISTRIBUCIONES Y FICHA TÉCNICA -->
+    <section class="tarjeta">
+      <h2>Distribuciones Asignadas y Ficha Técnica</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Característica</th>
+            <th>VM Gráfica (<code>g08-grafica</code>)</th>
+            <th>VM Consola (<code>g08-consola</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Distribución y Versión</strong></td>
+            <td>Pop!_OS 22.04 LTS (64-bit)</td>
+            <td>AlmaLinux 9 / 10 (64-bit, sin entorno gráfico)</td>
+          </tr>
+          <tr>
+            <td><strong>Familia / Base</strong></td>
+            <td>Debian / Ubuntu</td>
+            <td>Red Hat Enterprise Linux (RHEL)</td>
+          </tr>
+          <tr>
+            <td><strong>Gestor de Paquetes</strong></td>
+            <td><code>apt</code> / <code>dpkg</code></td>
+            <td><code>dnf</code> / <code>rpm</code></td>
+          </tr>
+          <tr>
+            <td><strong>Recursos Asignados</strong></td>
+            <td>4 GB RAM · 2 CPU · Disco 25 GB</td>
+            <td>3 GB RAM (3072 MB) · 2 CPU · Disco 20 GB[cite: 1, 2]</td>
+          </tr>
+          <tr>
+            <td><strong>Adaptadores de Red</strong></td>
+            <td>Adaptador 1: NAT · Adaptador 2: Solo-anfitrión</td>
+            <td>Adaptador 1: NAT · Adaptador 2: Solo-anfitrión (IP 192.168.56.101)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 10px;">
+        <a href="https://github.com/luisdagua-netizen/Proyecto_SO_grupo-8/blob/main/plan/plan-de-trabajo.md" target="_blank">Ver Plan de trabajo</a> · 
+        <a href="https://github.com/luisdagua-netizen/Proyecto_SO_grupo-8/blob/main/plan/ficha-version.md" target="_blank">Ver Ficha de versiones en GitHub</a>
+      </p>
+    </section>
+
+    <!-- 3. CUADRO COMPARATIVO DEL INSTALADOR (MÍNIMO 6 FILAS) -->
+    <section class="tarjeta">
+      <h2>Cuadro Comparativo de los Instaladores</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Instalador de Pop!_OS (System76 / Distinst)</th>
+            <th>Instalador de AlmaLinux (Anaconda)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Interfaz de instalación</strong></td>
+            <td>Gráfica moderna y minimalista guiada paso a paso.</td>
+            <td>Gráfica modular tipo Hub (con opción en modo texto).</td>
+          </tr>
+          <tr>
+            <td><strong>2. Esquema de particionado</strong></td>
+            <td>Permite instalación limpia automática o particionado manual mediante GParted integrado.</td>
+            <td>Particionado automático o personalizado avanzado (Estándar, LVM, Btrfs) desde el Hub.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Gestor de arranque</strong></td>
+            <td>Usa <code>systemd-boot</code> en sistemas UEFI (en lugar de GRUB tradicional).</td>
+            <td>Usa <code>GRUB2</code> tanto en sistemas BIOS como UEFI.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Cifrado de disco</strong></td>
+            <td>Ofrece cifrado completo de disco (LUKS) activable con un clic durante el asistente.</td>
+            <td>Permite cifrar particiones individuales o volúmenes LVM mediante LUKS.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Selección de software</strong></td>
+            <td>Instala un entorno de escritorio completo preconfigurado (COSMIC / GNOME).</td>
+            <td>Permite elegir perfiles base: Minimal Install, Server, Server with GUI o Workstation.</td>
+          </tr>
+          <tr>
+            <td><strong>6. Configuración de red y root</strong></td>
+            <td>Crea únicamente un usuario administrador con <code>sudo</code>; la cuenta <code>root</code> queda deshabilitada por defecto.</td>
+            <td>Permite habilitar directamente la contraseña de <code>root</code> y configurar interfaces IP estáticas antes de instalar.</td>
+          </tr>
+          <tr>
+            <td><strong>7. Controladores propietarios</strong></td>
+            <td>Incluye ISO dedicada con drivers NVIDIA integrados desde la instalación.</td>
+            <td>Incluye únicamente software libre/open-source; drivers propietarios requieren repositorios externos (ELRepo).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. NAVEGACIÓN POR SPRINTS -->
     <section class="tarjeta">
       <h2>Sprint 1: Montaje</h2>
       <p>Máquinas virtuales <code>g08-grafica</code> (Pop!_OS) y <code>g08-consola</code> (AlmaLinux), particionado manual, red NAT y solo-anfitrión, SSH e instantánea <code>instalacion-limpia</code>.</p>
@@ -81,15 +245,40 @@
 
     <section class="tarjeta">
       <h2>Sprint 2: Administración y Servicios</h2>
-      <p>Documentación y evidencias en <code>evidencias/sprint2</code> para <code>g08-grafica</code> y <code>g08-consola</code>.</p>
+      <p>Gestión de usuarios, permisos, procesos, lanzadores de escritorio y evidencias en <code>evidencias/sprint2</code> para <code>g08-grafica</code> y <code>g08-consola</code>.</p>
       <a class="btn" href="sprint2.html">Abrir documentación del Sprint 2</a>
     </section>
 
     <section class="tarjeta">
-      <h2>Sprint 3: Integración y Pruebas Finales</h2>
-      <p>Documentación y evidencias en <code>evidencias/sprint3</code> para la entrega final del proyecto.</p>
+      <h2>Sprint 3: Contenedores y Kubernetes (Cierre)</h2>
+      <p>Construcción de imagen personalizada con Dockerfile, publicación en Docker Hub y despliegue escalable en Minikube en <code>evidencias/sprint3</code>.</p>
       <a class="btn" href="sprint3.html">Abrir documentación del Sprint 3</a>
     </section>
+
+    <!-- 5. CONCLUSIONES INDIVIDUALES (4 A 6 LÍNEAS POR INTEGRANTE) -->
+    <section class="tarjeta">
+      <h2>Conclusiones del Equipo</h2>
+      <div class="conclusion-box">
+        <p><strong>Jesús David Ramírez:</strong> A lo largo del desarrollo de este proyecto comprendí de manera práctica cómo evoluciona la administración de sistemas operativos desde la instalación física o virtualizada hasta la contenerización moderna. Configurar máquinas virtuales sin entorno gráfico en AlmaLinux permitió afianzar el dominio de la terminal, permisos y gestores de paquetes. Asimismo, construir imágenes propias en Docker y desplegarlas en un clúster de Kubernetes demostró el valor de la automatización y la autorreparación de servicios para garantizar disponibilidad continua en entornos productivos.</p>
+      </div>
+      <div class="conclusion-box">
+        <p><strong>Luis Fernando Dagua:</strong> La comparación entre Pop!_OS y AlmaLinux evidenció las diferencias estructurales entre una distribución orientada al usuario final y otra diseñada para servidores empresariales. El montaje de redes híbridas (NAT y Solo-anfitrión) junto con el acceso remoto mediante SSH resultó fundamental para administrar ambos nodos de forma eficiente y segura. Finalmente, documentar cada avance de forma estructurada en GitHub Pages consolidó buenas prácticas de control de versiones y trazabilidad técnica dentro del trabajo colaborativo.</p>
+      </div>
+      <div class="conclusion-box">
+        <p><strong>Miguel Ángel Perdomo:</strong> Este proyecto integrador permitió aplicar los conceptos teóricos de sistemas operativos sobre escenarios reales de configuración, monitoreo de procesos y gestión de recursos de hardware. Ajustar parámetros críticos como memoria RAM, núcleos de CPU y usuarios sin privilegios de administrador en contenedores reforzó la importancia de la seguridad y el aislamiento de procesos. La experiencia adquirida con herramientas estándar de la industria como Docker y kubectl constituye una base sólida para el despliegue de aplicaciones en la nube.</p>
+      </div>
+    </section>
+
+    <!-- 6. DECLARACIÓN DE USO DE INTELIGENCIA ARTIFICIAL -->
+    <section class="tarjeta">
+      <h2>Declaración de Uso de Inteligencia Artificial</h2>
+      <p>En el desarrollo de este proyecto se empleó asistencia de herramientas de Inteligencia Artificial (Gemini) como apoyo para la depuración de errores de sintaxis en archivos <code>Dockerfile</code> y manifiestos <code>YAML</code> de Kubernetes, la resolución de conflictos de dependencias en <code>dnf</code> (<code>--allowerasing</code>) y la estructuración de las plantillas HTML/CSS del sitio web. Todos los comandos, configuraciones de máquinas virtuales, despliegues y capturas de evidencia fueron ejecutados, verificados y validados directamente por los integrantes del Grupo 08 en su entorno local.</p>
+      <a class="btn" href="https://github.com/luisdagua-netizen/Proyecto_SO_grupo-8" target="_blank">Acceder al Repositorio Oficial en GitHub</a>
+    </section>
   </main>
+
+  <footer>
+    <p>Proyecto Final de Sistemas Operativos · Grupo 08 · Universidad del Valle (2026)</p>
+  </footer>
 </body>
 </html>
