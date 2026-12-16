@@ -3,82 +3,352 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sprint 3 — Sistemas Operativos · Grupo 08</title>
+  <title>Sprint 3 · Contenedores y Kubernetes | Grupo 08 - Sistemas Operativos</title>
   <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #2563eb;
+      --accent: #0f172a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --code-bg: #0f172a;
+      --code-text: #f1f5f9;
+      --badge-bg: #dbeafe;
+      --badge-text: #1e40af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      background: #F5F7FA;
-      color: #1f2937;
-      line-height: 1.7;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
     header {
-      background: linear-gradient(120deg, #1e3a8a, #991b1b);
-      color: #FFF;
-      padding: 36px 20px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 2.5rem 1.5rem;
       text-align: center;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
     }
-    header h1 {
-      margin: 0 0 8px 0;
+    header h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+    header p { color: #dbeafe; font-size: 1.05rem; }
+    nav {
+      background: var(--accent);
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
-    header p {
-      margin: 4px 0;
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+    nav a:hover, nav a.active {
+      background: var(--secondary);
+      color: #fff;
     }
     main {
-      max-width: 900px;
-      margin: 24px auto;
-      padding: 0 16px;
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
     }
-    .tarjeta {
-      background: #FFF;
+    .meta-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--secondary);
       border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      padding: 1rem 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.95rem;
     }
-    .tarjeta h2 {
-      margin-top: 0;
+    .badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
     }
-    .btn {
-      display: inline-block;
-      background: #1e3a8a;
-      color: #FFF;
-      padding: 10px 16px;
-      border-radius: 6px;
-      text-decoration: none;
-      margin-top: 10px;
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
-    .btn:hover {
-      background: #172554;
+    section.card h2 {
+      color: var(--primary);
+      font-size: 1.45rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.1rem;
     }
-    .evidencia img {
-      max-width: 100%;
+    section.card h3 {
+      color: var(--accent);
+      font-size: 1.15rem;
+      margin: 1.25rem 0 0.5rem;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.9rem;
+      margin: 0.75rem 0 1rem;
+      border-left: 4px solid var(--secondary);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .evidence-item {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .evidence-item h4 {
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+    .evidence-item p {
+      font-size: 0.92rem;
+      color: #334155;
+      margin-bottom: 0.75rem;
+    }
+    .evidence-item img {
+      width: 100%;
       height: auto;
       border-radius: 6px;
-      border: 1px solid #d1d5db;
-      margin-top: 8px;
+      border: 1px solid #cbd5e1;
+      display: block;
+    }
+    .callout {
+      background: #eff6ff;
+      border-left: 4px solid var(--secondary);
+      padding: 1rem 1.2rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+    }
+    .btn-link {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      margin-right: 0.5rem;
+    }
+    .btn-link:hover { background: var(--secondary); }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
     }
   </style>
 </head>
 <body>
+
   <header>
-    <h1>Sprint 3: Integración y Pruebas Finales</h1>
-    <p>Proyecto Final · Sistemas Operativos · Grupo 08</p>
-    <p>Integrantes: Jesús David Ramírez, Luis Fernando Dagua y Miguel Ángel Perdomo</p>
-    <a class="btn" href="index.html">← Volver al inicio</a>
+    <h1>Sprint 3 · Docker, Docker Hub y Kubernetes (Cierre)</h1>
+    <p>Proyecto Final de Sistemas Operativos · Grupo 08</p>
   </header>
 
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="sprint1.html">Sprint 1</a>
+    <a href="sprint2.html">Sprint 2</a>
+    <a href="sprint3.html" class="active">Sprint 3</a>
+  </nav>
+
   <main>
-    <section class="tarjeta">
-      <h2>Avances y pruebas del Sprint 3</h2>
-      <p>En construcción. Las capturas subidas en <code>evidencias/sprint3/</code> se irán enlazando aquí.</p>
-      <!-- Ejemplo cuando subas una imagen:
-      <div class="evidencia">
-        <p><strong>Descripción de evidencia:</strong></p>
-        <img src="evidencias/sprint3/nombre-captura.png" alt="Evidencia Sprint 3">
+    <div class="meta-bar">
+      <div><strong>Código de Auditoría:</strong> <span class="badge">ND08-3JTE</span></div>
+      <div><strong>VM Consola:</strong> AlmaLinux 9 (g08-consola · 3 GB RAM / 2 CPU)</div>
+      <div><strong>Repositorio Docker Hub:</strong> <a href="https://hub.docker.com/r/jesusdavid26/so-grupo08" target="_blank">jesusdavid26/so-grupo08:1.0</a></div>
+    </div>
+
+    <!-- PUNTO 1: DOCKERFILE -->
+    <section class="card" id="dockerfile">
+      <h2>1. Construcción de Imagen Personalizada (Dockerfile)</h2>
+      <p>Se partió de la imagen oficial <code>almalinux:9</code>, instalando <strong>git</strong>, <strong>curl</strong>, el editor <strong>nano</strong> y el compilador <strong>gcc</strong> mediante <code>dnf</code> (usando <code>--allowerasing</code> para reemplazar <code>curl-minimal</code>), y creando un usuario sin privilegios de administrador (<code>usuario_app</code>). Cada instrucción fue documentada con su respectivo comentario.</p>
+
+      <pre><code># Define la imagen base oficial del sistema operativo para el contenedor
+FROM almalinux:9
+
+# Actualiza los repositorios e instala git, curl, editor nano y compilador gcc con dnf
+RUN dnf update -y && dnf install -y --allowerasing git curl nano gcc && dnf clean all
+
+# Crea un grupo y un usuario sin privilegios de administrador (root)
+RUN useradd -m -s /bin/bash usuario_app
+
+# Establece el directorio de trabajo dentro del contenedor
+WORKDIR /home/usuario_app
+
+# Cambia el usuario activo por defecto al usuario sin permisos de administrador
+USER usuario_app
+
+# Comando por defecto al iniciar el contenedor
+CMD ["/bin/bash"]</code></pre>
+
+      <a class="btn-link" href="Dockerfile" target="_blank">Ver Dockerfile en el repositorio</a>
+
+      <div class="grid-2">
+        <div class="evidence-item">
+          <h4>Construcción y listado de la imagen (docker build y docker images)</h4>
+          <p>Compilación exitosa de <code>imagen-grupo08:1.0</code> a partir del <code>Dockerfile</code> local y verificación en el registro local de Docker.</p>
+          <img src="evidencias/sprint3/1.2_Creacion_imagen_local_grupo08.png" alt="Evidencia docker build y docker images">
+        </div>
       </div>
-      -->
+    </section>
+
+    <!-- PUNTO 2: CONTENEDOR -->
+    <section class="card" id="contenedores">
+      <h2>2. Ciclo de Vida de un Contenedor Interactivo</h2>
+      <p>Despliegue, inspección, ejecución de comandos internos, parada y eliminación controlada del contenedor <code>cont-grupo08</code>.</p>
+
+      <div class="grid-2">
+        <div class="evidence-item">
+          <h4>1. docker run y 2. docker ps</h4>
+          <p><code>docker run</code> crea e inicia el contenedor <code>cont-grupo08</code> en segundo plano (<code>-d</code>) con terminal interactiva (<code>-it</code>), y <code>docker ps</code> confirma que se encuentra activo (<code>Up</code>).</p>
+          <img src="evidencias/sprint3/2.1_ejecutar%20contenedor.png" alt="Evidencia docker run y docker ps">
+        </div>
+        <div class="evidence-item">
+          <h4>3. docker exec</h4>
+          <p>Ejecuta comandos dentro del contenedor en marcha, validando el usuario sin privilegios (<code>usuario_app</code>) y las versiones de <code>git</code> y <code>gcc</code>.</p>
+          <img src="evidencias/sprint3/2.2_Ejecutar_comandos_ContenedorAct.png" alt="Evidencia docker exec">
+        </div>
+        <div class="evidence-item">
+          <h4>4. docker logs y 5. docker inspect</h4>
+          <p><code>docker logs</code> muestra la salida estándar del contenedor y <code>docker inspect</code> extrae en formato JSON los metadatos técnicos, IP interna, estado y configuración.</p>
+          <img src="evidencias/sprint3/2.3_Consultar_Registros%20y%20Configuracion.png" alt="Evidencia docker logs y docker inspect">
+        </div>
+        <div class="evidence-item">
+          <h4>6. docker stop y 7. docker rm</h4>
+          <p><code>docker stop</code> detiene de forma ordenada el contenedor en ejecución y <code>docker rm</code> lo elimina definitivamente para liberar recursos.</p>
+          <img src="evidencias/sprint3/2.4_Detener_y_eliminarContenedor.png" alt="Evidencia docker stop y docker rm">
+        </div>
+      </div>
+    </section>
+
+    <!-- PUNTO 3: DOCKER HUB -->
+    <section class="card" id="dockerhub">
+      <h2>3. Publicación y Descarga en Docker Hub</h2>
+      <p>La imagen fue etiquetada bajo el estándar <code>jesusdavid26/so-grupo08:1.0</code>, publicada en Docker Hub, eliminada localmente con <code>docker rmi</code> y descargada nuevamente mediante <code>docker pull</code>.</p>
+
+      <p>
+        <strong>URL pública del repositorio:</strong>
+        <a href="https://hub.docker.com/r/jesusdavid26/so-grupo08" target="_blank">https://hub.docker.com/r/jesusdavid26/so-grupo08</a>
+      </p>
+
+      <div class="grid-2">
+        <div class="evidence-item">
+          <h4>Publicación, borrado local y descarga (push, rmi y pull)</h4>
+          <p>Subida de la imagen etiquetada con <code>docker push</code>, eliminación de la copia local mediante <code>docker rmi</code> y recuperación íntegra desde Docker Hub con <code>docker pull</code>.</p>
+          <img src="evidencias/sprint3/3.2_Borrar_Imagen_local.png" alt="Evidencia docker push, rmi y pull">
+        </div>
+        <div class="evidence-item">
+          <h4>README documentado en Docker Hub</h4>
+          <p>Ficha pública con el nombre del Grupo 08, distribución base (AlmaLinux 9), herramientas instaladas y comando <code>docker run</code>.</p>
+          <img src="evidencias/sprint3/descripcion%20readme%20en%20dockerhub.png" alt="Evidencia README Docker Hub">
+        </div>
+      </div>
+    </section>
+
+    <!-- PUNTO 4: KUBERNETES (MINIKUBE) -->
+    <section class="card" id="kubernetes">
+      <h2>4. Orquestación con Kubernetes (Minikube)</h2>
+      <p>Se desplegó un clúster local con <code>minikube start --driver=docker</code> usando el usuario normal <code>grupoh08</code> y se aplicó un manifiesto <code>Deployment</code> con 2 réplicas iniciales de la imagen publicada en Docker Hub.</p>
+
+      <pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-grupo08
+  labels:
+    app: app-grupo08
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app-grupo08
+  template:
+    metadata:
+      labels:
+        app: app-grupo08
+    spec:
+      containers:
+      - name: contenedor-grupo08
+        image: jesusdavid26/so-grupo08:1.0
+        command: ["sleep", "infinity"]</code></pre>
+
+      <a class="btn-link" href="deployment.yaml" target="_blank">Ver deployment.yaml en el repositorio</a>
+
+      <div class="grid-2">
+        <div class="evidence-item">
+          <h4>Inicio de Minikube y estado del clúster (kubectl get nodes)</h4>
+          <p>Nodo único de Minikube iniciado correctamente con el controlador Docker en estado <code>Ready</code>.</p>
+          <img src="evidencias/sprint3/4.1_kubernetesYconfirmacion.png" alt="Evidencia kubectl get nodes">
+        </div>
+        <div class="evidence-item">
+          <h4>Despliegue inicial (kubectl apply y get pods -o wide)</h4>
+          <p>Aplicación del manifiesto <code>deployment.yaml</code> con 2 réplicas activas en estado <code>Running</code>.</p>
+          <img src="evidencias/sprint3/4.2_Crear_deployment.png" alt="Evidencia crear deployment">
+        </div>
+        <div class="evidence-item">
+          <h4>Validación dentro del Pod (kubectl exec)</h4>
+          <p>Ejecución interna de <code>git --version</code> (2.52.1) y <code>whoami</code> (<code>usuario_app</code>) confirmando herramientas y usuario sin privilegios.</p>
+          <img src="evidencias/sprint3/4.3_entrarPOD_validar.png" alt="Evidencia kubectl exec en pod">
+        </div>
+        <div class="evidence-item">
+          <h4>Escalado a 4 réplicas (Antes de borrar el pod)</h4>
+          <p>Escalado del Deployment mediante <code>kubectl scale --replicas=4</code> mostrando los 4 pods en estado <code>Running</code>.</p>
+          <img src="evidencias/sprint3/4.4_escalar_4_Replicas.png" alt="Evidencia 4 replicas antes de borrar">
+        </div>
+        <div class="evidence-item">
+          <h4>Eliminación de Pod y autorreparación (Después)</h4>
+          <p>Tras borrar el pod <code>deploy-grupo08-5f6c45cff6-mxcfn</code>, Kubernetes crea automáticamente el pod de reemplazo <code>deploy-grupo08-5f6c45cff6-lptv9</code>.</p>
+          <img src="evidencias/sprint3/4.5_eliminacionYautorreparacion.png" alt="Evidencia pod recreado">
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>¿Quién recrea el Pod al eliminarlo?</strong><br>
+        Al borrar manualmente un pod, el controlador <strong>ReplicaSet</strong> (administrado por el recurso <strong>Deployment</strong> a través del bucle de control del <code>kube-controller-manager</code> de Kubernetes) detecta que el estado actual del clúster (3 pods activos) no coincide con el estado deseado declarado en la especificación (<code>replicas: 4</code>). De forma automática, el <code>ReplicaSet</code> solicita al servidor API la creación de un nuevo pod de reemplazo y el <code>kube-scheduler</code> lo asigna al nodo disponible para garantizar la alta disponibilidad.
+      </div>
     </section>
   </main>
+
+  <footer>
+    <p>Proyecto Sistemas Operativos · Grupo 08 (Jesús David Ramírez, Luis Fernando Dagua, Miguel Ángel Perdomo)</p>
+  </footer>
+
 </body>
 </html>
